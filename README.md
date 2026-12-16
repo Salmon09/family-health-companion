@@ -9,6 +9,26 @@ A web app that helps a family understand medical reports and follow up on care:
 
 Safety: the app never diagnoses. Diet plans come from fixed templates, not AI. Every screen shows red-flag symptoms and the 108 emergency number.
 
+## Screenshots
+
+Shown with a synthetic demo patient (Synthea), not a real person.
+
+| Report summary | Diet plan | Reminders |
+|---|---|---|
+| ![Report](docs/screenshots/1-report.png) | ![Diet plan](docs/screenshots/2-diet-plan.png) | ![Reminders](docs/screenshots/3-reminders.png) |
+
+## Tech stack
+
+- **Backend:** Python, FastAPI, SQLite, Pydantic
+- **AI:** Claude (Anthropic API) vision + forced tool-calling for structured report extraction, with a keyword fallback when no key is set
+- **Frontend:** React (Vite), printable CSS
+- **Data:** Synthea synthetic patients (C-CDA), OpenStreetMap Overpass API for hospitals
+- **Tests:** pytest (API flow, diet rules, AI path with a mocked client, demo seeding)
+
+## Quick start on Windows
+
+After the one-time setup below, double-click **`start.bat`**. It loads the demo patients, starts the server and opens the app at http://localhost:8000.
+
 ## Run it
 
 Needs Python 3.11+ and Node 18+.
